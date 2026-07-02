@@ -1,0 +1,2 @@
+import { cn } from "../../lib/utils";
+export function Progress({ value, tone = "normal" }: { value: number; tone?: "normal" | "warn" | "bad" }) { const color = tone === "bad" ? "bg-red-500" : tone === "warn" ? "bg-amber-400" : "bg-emerald-500"; return <div className="h-2 w-full overflow-hidden rounded-full bg-muted"><div className={cn("h-full rounded-full", color)} style={{ width: String(Math.max(2, Math.min(100, value))) + "%" }} /></div>; }

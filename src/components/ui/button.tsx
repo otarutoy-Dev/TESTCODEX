@@ -1,0 +1,3 @@
+import * as React from "react"; import { cn } from "../../lib/utils";
+type Variant = "default" | "outline" | "ghost" | "destructive";
+export function Button({ className, variant = "default", ...props }: React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant }) { const variants = { default: "bg-primary text-primary-foreground hover:bg-primary/90", outline: "border border-input bg-background hover:bg-muted", ghost: "hover:bg-muted", destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90" }; return <button className={cn("inline-flex h-9 items-center justify-center rounded-md px-3 text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50", variants[variant], className)} {...props} />; }
